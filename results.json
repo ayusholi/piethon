@@ -1,0 +1,181 @@
+[
+  {
+    "check": "events limit=1001: silently capped or rejected?",
+    "request": "GET /v3/events/",
+    "params": {
+      "limit": 1001
+    },
+    "status": 403,
+    "expected": "200 with <=1000 events (description) OR 400 (schema)",
+    "rate_limit_headers": {},
+    "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" "
+  },
+  {
+    "check": "find an upcoming event",
+    "request": "GET /v3/events/",
+    "params": {
+      "state": "upcoming",
+      "limit": 5
+    },
+    "status": 403,
+    "expected": "200",
+    "rate_limit_headers": {},
+    "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" "
+  },
+  {
+    "check": "GET /v3/sessions/ (method the intro describes)",
+    "request": "GET /v3/sessions/",
+    "params": null,
+    "status": 405,
+    "expected": "405 or similar if login is really POST only",
+    "rate_limit_headers": {},
+    "body": {
+      "data": {
+        "description": "Specified method is invalid for this resource"
+      },
+      "error_type": "METHOD_NOT_ALLOWED"
+    }
+  },
+  {
+    "check": "login with POST /v3/sessions/",
+    "request": "POST /v3/sessions/",
+    "params": null,
+    "status": 201,
+    "expected": "201",
+    "rate_limit_headers": {
+      "x-ratelimit-limit": "5",
+      "x-ratelimit-remaining": "4",
+      "x-ratelimit-reset": "299"
+    },
+    "body": {
+      "created_social_member": false,
+      "factor": "complete",
+      "refresh_token": "<redacted>",
+      "stop": "2026-12-18T13:03:14.037660",
+      "token": "<redacted>",
+      "verify": false
+    }
+  },
+  {
+    "check": "activity page 1 (limit=3)",
+    "request": "GET /v3/accounts/activity/",
+    "params": {
+      "limit": 3
+    },
+    "status": 200,
+    "expected": "next_page uses pagination_last_seq AND pagination_last_subseq",
+    "rate_limit_headers": {},
+    "body": {
+      "account_activity": [
+        {
+          "amount": null,
+          "bet_token_type": null,
+          "bonus_bet": false,
+          "bonus_change": null,
+          "commission": null,
+          "contract_id": null,
+          "event_id": null,
+          "exposure": "0.00",
+          "extra": "{\"commission_model\":\"profit\",\"commission_rate\":\"0.02\",\"currency\":\"GBP\",\"jurisdiction\":\"UKGC\"}",
+          "label": null,
+          "market_id": null,
+          "money": "0.00",
+          "money_change": null,
+          "order_id": null,
+          "price": null,
+          "quantity": null,
+          "quantity_change": null,
+          "quantity_user_currency": null,
+          "quantity_user_currency_change": null,
+          "seq": 1,
+          "side": null,
+          "source": "commission.update",
+          "subseq": 0,
+          "timestamp": "2026-11-30T15:57:07.310580"
+        }
+      ],
+      "pagination": {
+        "next_page": null
+      }
+    }
+  },
+  {
+    "check": "CSV with the docs-style example (same, non-hour timestamps)",
+    "request": "GET /v3/account_activity_csv/2026-12-18T12:33:16Z/2026-12-18T12:33:16Z/",
+    "params": null,
+    "status": 400,
+    "expected": "400 INVALID_DATETIMES",
+    "rate_limit_headers": {},
+    "body": {
+      "data": null,
+      "error_type": "INVALID_DATETIMES"
+    }
+  },
+  {
+    "check": "CSV with valid on-the-hour range",
+    "request": "GET /v3/account_activity_csv/2026-12-18T10:00:00Z/2026-12-18T11:00:00Z/",
+    "params": null,
+    "status": 404,
+    "expected": "200 or 404 NO_CSV_AVAILABLE",
+    "rate_limit_headers": {},
+    "body": "<csv omitted>"
+  },
+  {
+    "check": "logout DELETE /v3/sessions/",
+    "request": "DELETE /v3/sessions/",
+    "params": null,
+    "status": 200,
+    "expected": "200 {success: true}",
+    "rate_limit_headers": {
+      "x-ratelimit-limit": "30",
+      "x-ratelimit-remaining": "29",
+      "x-ratelimit-reset": "59"
+    },
+    "body": {
+      "success": true
+    }
+  },
+  {
+    "check": "activity after logout",
+    "request": "GET /v3/accounts/activity/",
+    "params": {
+      "limit": 1
+    },
+    "status": 200,
+    "expected": "401",
+    "rate_limit_headers": {},
+    "body": {
+      "account_activity": [
+        {
+          "amount": null,
+          "bet_token_type": null,
+          "bonus_bet": false,
+          "bonus_change": null,
+          "commission": null,
+          "contract_id": null,
+          "event_id": null,
+          "exposure": "0.00",
+          "extra": "{\"commission_model\":\"profit\",\"commission_rate\":\"0.02\",\"currency\":\"GBP\",\"jurisdiction\":\"UKGC\"}",
+          "label": null,
+          "market_id": null,
+          "money": "0.00",
+          "money_change": null,
+          "order_id": null,
+          "price": null,
+          "quantity": null,
+          "quantity_change": null,
+          "quantity_user_currency": null,
+          "quantity_user_currency_change": null,
+          "seq": 1,
+          "side": null,
+          "source": "commission.update",
+          "subseq": 0,
+          "timestamp": "2026-11-30T15:57:07.310580"
+        }
+      ],
+      "pagination": {
+        "next_page": "?limit=1&sort=-seq%2C-subseq&event_info=False&include_promotion_data=True&pagination_last_seq=1&pagination_last_subseq=0"
+      }
+    }
+  }
+]
