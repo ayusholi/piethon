@@ -1,7 +1,7 @@
 # Notes
 
-Last updated: 2026-12-20T14:00:00.936Z
+Last updated: 2026-12-24T14:00:00.873Z
 
 ## Progress
 
-- add end-to-end test suite
+- resolve memory leak in event listener
