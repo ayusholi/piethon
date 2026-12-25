@@ -2,5 +2,5 @@
 
 ## [Unreleased]
 
-- generate API reference documentation
-- Updated: 2026-12-24T14:00:00.873Z
+- add utility functions for data processing
+- Updated: 2026-12-25T14:00:00.904Z
