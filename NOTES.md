@@ -1,7 +1,7 @@
 # Notes
 
-Last updated: 2026-12-25T14:00:00.904Z
+Last updated: 2026-12-26T14:00:00.833Z
 
 ## Progress
 
-- correct date parsing for different locales
+- add end-to-end test suite
