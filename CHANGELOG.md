@@ -2,5 +2,5 @@
 
 ## [Unreleased]
 
-- correct type mismatch in data models
-- Updated: 2026-12-26T14:00:00.833Z
+- add contributing guidelines
+- Updated: 2026-12-27T14:00:00.826Z
