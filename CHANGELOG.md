@@ -2,5 +2,5 @@
 
 ## [Unreleased]
 
-- add contributing guidelines
-- Updated: 2026-12-27T14:00:00.826Z
+- improve test coverage for edge cases
+- Updated: 2026-12-28T14:00:00.815Z
