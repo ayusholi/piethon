@@ -1,7 +1,7 @@
 # Notes
 
-Last updated: 2026-12-27T14:00:00.826Z
+Last updated: 2026-12-28T14:00:00.815Z
 
 ## Progress
 
-- add environment variable support
+- add pre-commit hooks for quality checks
