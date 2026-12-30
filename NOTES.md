@@ -1,7 +1,7 @@
 # Notes
 
-Last updated: 2026-12-28T14:00:00.815Z
+Last updated: 2026-12-30T14:00:02.172Z
 
 ## Progress
 
-- add pre-commit hooks for quality checks
+- resolve memory leak in event listener
